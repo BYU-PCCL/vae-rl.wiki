@@ -1,51 +1,92 @@
 1. Running Rainbow with & without VLAE on Space Invaders.
 VLAE is trained on all 56 games. 
 Only the latent space is passed into Rainbow.
-The VLAE did not perform as well. 
+     1. The VLAE did not perform as well. 
 This could be because the VLAE isn't capturing all the information in space invaders that well. 
 This can be evidenced in the VLAE reconstructions below. 
 In future experiments, I want to try training the VLAE longer and on only a few games to start.
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/current.png)
+
 With the VLAE it maxes out at 700 after 4M iterations.
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/Reward%20-%20w_%20VLAE%20-%20SpaceInvaders.png)
+
 Without the VLAE it maxes out at 2000 after 4M iterations.
-2. Run Rainbow with & without VLAE on Atlantis. 
-VLAE trained on all 56 games. 
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/Reward%20-%20Without%20VLAE%20-%20SpaceInvaders.png)
+
+2. Run Rainbow with & without VLAE on Atlantis.
+VLAE trained on all 56 games.
 I chose Atlantis as the VLAE seemed to model it better. 
 Only passed in latent spaces.
 With the VLAE the reward maxed out at 17k after 1M iterations.
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/Reward%20-%20Atlantis%20-%20with%20VLAE.png)
+
 Without the VLAE the game maxed out at 11k after 1M iterations.
 It got this only once but seemed to average about 1500 towards the end. 
 The VLAE seemed to help with sample efficiency. 
 I would now like to try training the VLAE only on Atlantis games and see how it does.
-3. Running Rainbow with VLAE on Atlantis. 
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/Reward%20-%20no%20VLAE%20-%20Atlantis.png)
+
+3. Running Rainbow with VLAE on Atlantis.
 VLAE only trained on Atlantis. 
 The reconstructions of the VLAE can be seen below. 
 It seems to capture the main background, but obscures the reward and never puts ships into the air.
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/current%20(1).png)
+
 The algorithm performs extremely well only the latent space is passed in.
 It reaches 50k in reward before 1M iterations. 
 Once again, it goes down to about 1500 for a while. 
 At least on Atlantis, the concept works very well when the reconstructions are better.
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/reward-atlantis-VLAE1.png)
+
 4. Running Rainbow with latent space only and the latent space concatenation on Atlantis. 
 VLAE was trained on 10 games (Space Invaders, Atlantis, Air Raid, Zaxxon, Time Pilot, Gravitar, Name this Game, Solaris, Seaquest, River Raid).
 Now the latent spaces are 84 long instead of 40 (to not have to downsample as much for the concatenation experiment). 
 The reconstructions of the VLAE are below. 
 The seem to be better than when the VLAE was trained on 56 games, but there is a weird black glob in some of them.??
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/epoch183.png)
+
 Latent Only - Did not work very well on Atlantis.
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/pasted%20image%200.png)
+
 Latent Concat - Not a significant improvement.
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/pasted%20image%200%20(1).png)
+
 5. Repeat above experiment for space invaders, name this game and seaquest.
-Space Invaders
+
+**Space Invaders**
+
 Latent Only - did fairly well compared to the other games. But still not a significant improvement.
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/pasted%20image%200%20(2).png)
+
 Latent Concat - It performed better in the beginning, but had high variance.
-Seaquest
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/pasted%20image%200%20(3).png)
+
+**Seaquest**
+
 Latent Only - did awful
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/pasted%20image%200%20(4).png)
+
 Latent Concat - not a significant improvment.
-Name This Game
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/pasted%20image%200%20(5).png)
+
+**Name This Game**
+
 Latent Only - did awful
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/pasted%20image%200%20(6).png)
+
 Latent Concat - not a significant improvement in the beginning and then did worse.
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/pasted%20image%200%20(7).png)
+
 6. Running Rainbow with & without VLAE (both latent only and concatenation) on Chopper Command. 
 VLAE trained on 10 games in Experiment 4 (notice that it was not trained on Chopper Command).
-Chopper Command
+
+**Chopper Command**
+
 Latent Only - Did fairly well for not having been trained on the game.
+![](https://github.com/BYU-PCCL/vae-rl/blob/master/results/images/pasted%20image%200%20(8).png)
+
 Latent Concat - Did fairly well for not having been trained on the game.
+
 The latent space only did not work very well. 
 I do not plan on using it in future experiments, unless we can get very good reconstructions from the VLAE. 
 The latent concatenation did okay, but was not a significant improvement.
